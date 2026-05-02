@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Tigris Taekwondo Center - Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #e94560;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: #eee;
+            font-size: 14px;
+        }
+
+        /* تبويبات */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            background: #0f3460;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #e94560;
+        }
+
+        .tab-btn:hover {
+            background: #e94560;
+        }
+
+        /* محتوى التبويبات */
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* نموذج الإدخال */
+        .form-title {
+            color: #0f3460;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #e94560;
+            display: inline-block;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #0f3460;
+            font-size: 13px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #e94560;
+        }
+
+        button {
+            background: #e94560;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #0f3460;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #0f3460;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-flip {
+            background: #6c757d;
+        }
+
+        .btn-flip:hover {
+            background: #5a6268;
+        }
+
+        /* جدول اللاعبين */
+        .players-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .players-table th,
+        .players-table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        .players-table th {
+            background: #0f3460;
+            color: white;
+        }
+
+        .players-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .print-btn {
+            background: #28a745;
+            padding: 5px 10px;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            padding: 5px 10px;
+            font-size: 11px;
+            margin: 0;
+        }
+
+        .photo-preview {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🥋 TIGRIS TAEKWONDO CENTER 🥋</h1>
+        <p>Player Management System - World Taekwondo</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('add')">➕ Add Player</button>
+        <button class="tab-btn" onclick="showTab('list')">📋 Players List</button>
+    </div>
+
+    <!-- تبويب الإضافة -->
+    <div id="addTab" class="tab-content active">
+        <h3 class="form-title">📝 New Player Registration</h3>
+        
+        <!-- صف Player Code و Full Name معاً -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>Player Code *</label>
+                <input id="player_code" placeholder="e.g., TKD-001 ">
+                <small style="font-size: 10px; color: gray;">Unique code for the player</small>
+            </div>
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input id="name" placeholder="Name & Surname">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Place of Birth</label>
+                <input id="birth_place" placeholder="City, Country">
+            </div>
+            <div class="form-group">
+                <label>Date of Birth *</label>
+                <input id="birth_date" type="date">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>Belt</label>
+                <select id="belt">
+                    <option value="">Select Belt</option>
+                    <option value="White">White</option>
+                    <option value="Yellow">Yellow</option>
+                    <option value="Orange">Orange</option>
+                    <option value="Green">Green</option>
+                    <option value="Blue">Blue</option>
+                    <option value="Red">Red</option>
+                    <option value="Black 1st Dan">Black 1st Dan</option>
+                    <option value="Black 2nd Dan">Black 2nd Dan</option>
+                    <option value="Black 3rd Dan">Black 3rd Dan</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Weight (kg)</label>
+                <input id="weight" type="number" step="0.1" placeholder="Weight">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Father's Name</label>
+                <input id="father" placeholder="Father's full name">
+            </div>
+            <div class="form-group">
+                <label>Mother's Name</label>
+                <input id="mother" placeholder="Mother's full name">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Address</label>
+                <input id="address" placeholder="Full address">
+            </div>
+            <div class="form-group">
+                <label>Mobile</label>
+                <input id="mobile" placeholder="Phone number">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Registration Date</label>
+                <input id="reg_date" type="date">
+            </div>
+            <div class="form-group">
+                <label>Player Photo (4×3 cm)</label>
+                <input type="file" id="photoFile" accept="image/*">
+                <input type="hidden" id="image">
+                <small style="font-size: 10px; color: gray;">Upload photo - will appear on ID card</small>
+            </div>
+        </div>
+
+        <button onclick="addPlayer()">✅ Add Player & Generate Card</button>
+    </div>
+
+    <!-- تبويب قائمة اللاعبين -->
+    <div id="listTab" class="tab-content">
+        <h3 class="form-title">📋 Players List</h3>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by name, Player Code.." onkeyup="searchPlayers()">
+            <button onclick="loadAllPlayers()" class="btn-secondary">🔄 Refresh</button>
+            
+        </div>
+        
+        <div style="overflow-x: auto;">
+            <table class="players-table" id="playersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Photo</th>
+                        <th>Player Code</th>
+                        <th>Name</th>
+                        <th>Belt</th>
+                        <th>Mobile</th>
+                        <th>Reg Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="playersList">
+                    <tr><td colspan="8" style="text-align:center;">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="renderer.js"></script>
+</body>
+</html>

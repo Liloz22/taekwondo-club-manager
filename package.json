@@ -1,0 +1,19 @@
+{
+  "name": "club-app",
+  "version": "1.0.0",
+  "description": "Tigris Taekwondo Center - Player Registration & ID Card Printing",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-packager . --overwrite --platform=win32 --arch=x64 --icon=icon.ico --prune=true --out=release"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-packager": "^17.1.2"
+  },
+  "dependencies": {
+    "sqlite3": "^5.1.6"
+  }
+}
